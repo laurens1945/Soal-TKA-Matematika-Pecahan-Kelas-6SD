@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worksheet Online Tryout TKA Matematika SD Kelas 6 — Pecahan, Desimal, Persen & Campuran</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent-easy: #059669;
+      --accent-easy-bg: #ecfdf5;
+      --accent-story: #0284c7;
+      --accent-story-bg: #f0f9ff;
+      --accent-med: #d97706;
+      --accent-med-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Top Progress Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .timer-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Container */
+    .container {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      opacity: 0.92;
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Identity Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Section Header */
+    .section-banner {
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 30px 0 18px;
+      border-left: 6px solid var(--primary);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .section-banner.sec-a { border-left-color: var(--accent-easy); background: var(--accent-easy-bg); }
+    .section-banner.sec-b { border-left-color: var(--accent-story); background: var(--accent-story-bg); }
+    .section-banner.sec-c { border-left-color: var(--accent-med); background: var(--accent-med-bg); }
+    .section-banner h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .section-banner p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--success); }
+    .q-card.wrong { border-color: var(--danger); }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+    .q-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge-easy { background: var(--accent-easy-bg); color: var(--accent-easy); }
+    .badge-story { background: var(--accent-story-bg); color: var(--accent-story); }
+    .badge-med { background: var(--accent-med-bg); color: var(--accent-med); }
+
+    .q-text {
+      font-size: 1.04rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    /* Visual Box */
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .visual-box img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .visual-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Data Table inside Q16 */
+    .mini-table {
+      width: 100%;
+      max-width: 420px;
+      border-collapse: collapse;
+      margin: 12px 0 4px;
+      font-size: 0.94rem;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mini-table th, .mini-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .mini-table th {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Fraction Typography */
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      font-weight: 600;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+    .frac .num {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .options-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      user-select: none;
+    }
+    .opt-label:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .opt-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .opt-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-label.is-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+    }
+    .opt-label.is-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+    .opt-key {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 22px;
+    }
+
+    /* Explanation Box */
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+    }
+    .explanation.show { display: block; }
+    .explanation.ok { background: var(--success-bg); border-left-color: var(--success); }
+    .explanation.err { background: var(--danger-bg); border-left-color: var(--danger); }
+
+    /* Action Bar & Result Summary */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn {
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .result-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .result-box.show { display: block; }
+    .score-big {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 20px 0 10px;
+    }
+    .break-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .break-item strong { display: block; font-size: 1.2rem; color: var(--text); }
+    .break-item span { font-size: 0.82rem; color: var(--muted); }
+
+    @media print {
+      .topbar, .actions { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .q-card, .card, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">📘 Tryout TKA Matematika SD Kelas 6</div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progres Pengerjaan</span>
+          <span id="progressText">0 / 20</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="timer-pill" id="timerDisplay">⏱ 00:00</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">KURIKULUM MERDEKA • KERANGKA TKA PUSMENDIK</div>
+      <h1>Worksheet Online: Mengubah Pecahan, Desimal, Persen &amp; Pecahan Campuran</h1>
+      <p>Latihan soal tryout TKA Matematika SD Kelas 6 terfokus pada konversi antar-bentuk bilangan rasional beserta penerapannya dalam soal cerita sehari-hari.</p>
+      <div class="hero-stats">
+        <div class="stat-chip">📝 20 Soal Pilihan Ganda</div>
+        <div class="stat-chip">🟢 10 Easy (Non-Cerita)</div>
+        <div class="stat-chip">🔵 5 Soal Cerita Easy</div>
+        <div class="stat-chip">🟠 5 Soal Cerita Medium</div>
+        <div class="stat-chip">🏆 Skor Maksimal: 100</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Identitas Peserta</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="studentName">Nama Lengkap</label>
+          <input type="text" id="studentName" placeholder="Tulis nama lengkapmu..." />
+        </div>
+        <div class="field">
+          <label for="studentClass">Kelas</label>
+          <input type="text" id="studentClass" placeholder="Contoh: 6A" />
+        </div>
+        <div class="field">
+          <label for="studentAbsen">Nomor Absen</label>
+          <input type="text" id="studentAbsen" placeholder="Contoh: 12" />
+        </div>
+      </div>
+    </section>
+
+    <form id="quizForm" novalidate>
+      <div id="quizContainer"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">✅ Periksa Jawaban &amp; Lihat Skor</button>
+        <button type="button" class="btn btn-outline" id="resetBtn">🔄 Ulangi Latihan</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </form>
+
+    <section class="result-box" id="resultBox">
+      <div id="resultStudent" style="font-weight:700; color:#475569; margin-bottom:4px;"></div>
+      <div style="font-size:0.95rem; font-weight:600; color:#1e3a8a;">NILAI AKHIR TRYOUT TKA</div>
+      <div class="score-big" id="scoreBig">0</div>
+      <div id="resultPredicate" style="font-weight:700; font-size:1.05rem; margin-bottom:8px;"></div>
+      <div class="breakdown">
+        <div class="break-item">
+          <strong id="scoreA">0 / 10</strong>
+          <span>Bagian A (Easy)</span>
+        </div>
+        <div class="break-item">
+          <strong id="scoreB">0 / 5</strong>
+          <span>Bagian B (Cerita Easy)</span>
+        </div>
+        <div class="break-item">
+          <strong id="scoreC">0 / 5</strong>
+          <span>Bagian C (Cerita Medium)</span>
+        </div>
+        <div class="break-item">
+          <strong id="timeSpent">00:00</strong>
+          <span>Waktu Pengerjaan</span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:#475569; margin-top:12px;">Gulir ke atas untuk melihat kunci jawaban dan pembahasan lengkap pada setiap soal.</p>
+    </section>
+  </main>
+
+  <script>
+    // Helper HTML fraction formatter
+    function f(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+    function mf(w, n, d) {
+      return `<span class="mixed"><span>${w}</span>${f(n, d)}</span>`;
+    }
+
+    // === MATHEMATICALLY EXACT SVG VISUAL GENERATORS ===
+
+    function svgPie(parts, shaded, color = '#3b82f6', size = 130) {
+      const cx = size / 2, cy = size / 2, r = size / 2 - 6;
+      let slices = '';
+      for (let i = 0; i < parts; i++) {
+        const a1 = (i * 2 * Math.PI) / parts - Math.PI / 2;
+        const a2 = ((i + 1) * 2 * Math.PI) / parts - Math.PI / 2;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const large = (a2 - a1) > Math.PI ? 1 : 0;
+        const fill = i < shaded ? color : '#ffffff';
+        slices += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${fill}" stroke="#334155" stroke-width="2"/>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${slices}</svg>`;
+    }
+
+    function svgMultiPies(totalPartsPerPie, totalShaded, color = '#10b981') {
+      const count = Math.ceil(totalShaded / totalPartsPerPie);
+      const size = 96;
+      const gap = 14;
+      const w = count * size + (count - 1) * gap;
+      let content = '';
+      for (let c = 0; c < count; c++) {
+        const shadedHere = Math.max(0, Math.min(totalPartsPerPie, totalShaded - c * totalPartsPerPie));
+        const ox = c * (size + gap);
+        const cx = ox + size / 2, cy = size / 2, r = size / 2 - 5;
+        for (let i = 0; i < totalPartsPerPie; i++) {
+          const a1 = (i * 2 * Math.PI) / totalPartsPerPie - Math.PI / 2;
+          const a2 = ((i + 1) * 2 * Math.PI) / totalPartsPerPie - Math.PI / 2;
+          const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+          const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+          const large = (a2 - a1) > Math.PI ? 1 : 0;
+          const fill = i < shadedHere ? color : '#ffffff';
+          content += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${fill}" stroke="#334155" stroke-width="1.8"/>`;
+        }
+      }
+      return `<svg width="${w}" height="${size}" viewBox="0 0 ${w} ${size}">${content}</svg>`;
+    }
+
+    function svgBar(parts, shaded, color = '#0284c7') {
+      const cellW = 54, h = 42;
+      const w = parts * cellW + 4;
+      let rects = '';
+      for (let i = 0; i < parts; i++) {
+        const fill = i < shaded ? color : '#ffffff';
+        rects += `<rect x="${2 + i * cellW}" y="2" width="${cellW}" height="${h}" fill="${fill}" stroke="#334155" stroke-width="2"/>`;
+      }
+      return `<svg width="${w}" height="${h + 4}" viewBox="0 0 ${w} ${h + 4}">${rects}</svg>`;
+    }
+
+    function svgMultiBars(partsPerBar, totalShaded, color = '#6366f1') {
+      const count = Math.ceil(totalShaded / partsPerBar);
+      const cellW = 36, h = 24, gap = 8;
+      const w = partsPerBar * cellW + 4;
+      const totalH = count * h + (count - 1) * gap + 4;
+      let content = '';
+      for (let r = 0; r < count; r++) {
+        const shadedHere = Math.max(0, Math.min(partsPerBar, totalShaded - r * partsPerBar));
+        const y = 2 + r * (h + gap);
+        for (let i = 0; i < partsPerBar; i++) {
+          const fill = i < shadedHere ? color : '#ffffff';
+          content += `<rect x="${2 + i * cellW}" y="${y}" width="${cellW}" height="${h}" fill="${fill}" stroke="#334155" stroke-width="1.6"/>`;
+        }
+      }
+      return `<svg width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">${content}</svg>`;
+    }
+
+    function svgGrid100(shaded, color = '#2563eb', block5x5 = false) {
+      const cell = 14, pad = 2;
+      const size = cell * 10 + pad * 2;
+      let cells = '';
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          let isShaded = false;
+          if (block5x5) {
+            isShaded = (r < 5 && c < 5);
+          } else {
+            isShaded = (r * 10 + c) < shaded;
+          }
+          cells += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="${isShaded ? color : '#ffffff'}" stroke="#cbd5e1" stroke-width="1"/>`;
+        }
+      }
+      cells += `<rect x="${pad}" y="${pad}" width="${cell * 10}" height="${cell * 10}" fill="none" stroke="#334155" stroke-width="2"/>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${cells}</svg>`;
+    }
+
+    function svgNumberLine(maxVal, subdivisions, markPos, markLabel) {
+      const w = 360, h = 76, left = 26, right = 334, y = 42;
+      const totalTicks = maxVal * subdivisions;
+      const step = (right - left) / totalTicks;
+      let els = `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#334155" stroke-width="2.5"/>`;
+      for (let i = 0; i <= totalTicks; i++) {
+        const x = left + i * step;
+        const isWhole = i % subdivisions === 0;
+        const th = isWhole ? 12 : 6;
+        els += `<line x1="${x}" y1="${y - th}" x2="${x}" y2="${y + th}" stroke="#334155" stroke-width="${isWhole ? 2.2 : 1.3}"/>`;
+        if (isWhole) {
+          els += `<text x="${x}" y="${y + 26}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${i / subdivisions}</text>`;
+        }
+      }
+      const mx = left + (markPos / maxVal) * (right - left);
+      els += `<circle cx="${mx}" cy="${y}" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>`;
+      els += `<rect x="${mx - 24}" y="4" width="48" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>`;
+      els += `<text x="${mx}" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">${markLabel}</text>`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${els}</svg>`;
+    }
+
+    function svgSquares225() {
+      const s = 72, gap = 14, w = s * 3 + gap * 2 + 4, h = s + 4;
+      let out = '';
+      // 2 full squares
+      for (let i = 0; i < 2; i++) {
+        const x = 2 + i * (s + gap);
+        out += `<rect x="${x}" y="2" width="${s}" height="${s}" fill="#14b8a6" stroke="#334155" stroke-width="2"/>`;
+      }
+      // 3rd square divided into 4 quarters, 1 shaded
+      const x3 = 2 + 2 * (s + gap), half = s / 2;
+      out += `<rect x="${x3}" y="2" width="${half}" height="${half}" fill="#14b8a6" stroke="#334155" stroke-width="1.5"/>`;
+      out += `<rect x="${x3 + half}" y="2" width="${half}" height="${half}" fill="#fff" stroke="#334155" stroke-width="1.5"/>`;
+      out += `<rect x="${x3}" y="${2 + half}" width="${half}" height="${half}" fill="#fff" stroke="#334155" stroke-width="1.5"/>`;
+      out += `<rect x="${x3 + half}" y="${2 + half}" width="${half}" height="${half}" fill="#fff" stroke="#334155" stroke-width="1.5"/>`;
+      out += `<rect x="${x3}" y="2" width="${s}" height="${s}" fill="none" stroke="#334155" stroke-width="2"/>`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${out}</svg>`;
+    }
+
+    function svgPizza6of8() {
+      const size = 156, cx = 78, cy = 78, r = 68;
+      let out = `<circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>`;
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i * 2 * Math.PI) / 8 - Math.PI / 2;
+        const a2 = ((i + 1) * 2 * Math.PI) / 8 - Math.PI / 2;
+        const mid = (a1 + a2) / 2;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const eaten = i < 6;
+        const fill = eaten ? '#fde68a' : '#f1f5f9';
+        out += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fill}" stroke="#92400e" stroke-width="1.8" ${eaten ? '' : 'stroke-dasharray="4 3"'}/>`;
+        if (eaten) {
+          const px = cx + (r * 0.56) * Math.cos(mid);
+          const py = cy + (r * 0.56) * Math.sin(mid);
+          out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#dc2626"/>`;
+        }
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${out}</svg>`;
+    }
+
+    function svgBattery80() {
+      return `<svg width="210" height="78" viewBox="0 0 210 78">
+        <rect x="8" y="12" width="180" height="54" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+        <rect x="188" y="27" width="12" height="24" rx="4" fill="#1e293b"/>
+        <rect x="15" y="19" width="132" height="40" rx="5" fill="#22c55e"/>
+        <text x="98" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">80%</text>
+      </svg>`;
+    }
+
+    function svgMeasuringJugs7of2() {
+      // 4 measuring jugs of 1 liter each: 3 full + 1 half-full = 7/2 liter
+      const w = 310, h = 92;
+      let out = '';
+      for (let i = 0; i < 4; i++) {
+        const x = 14 + i * 74;
+        const fillH = i < 3 ? 56 : 28;
+        const fillY = 18 + (56 - fillH);
+        out += `<rect x="${x}" y="${fillY}" width="46" height="${fillH}" rx="3" fill="#38bdf8" opacity="0.85"/>`;
+        out += `<rect x="${x}" y="14" width="46" height="60" rx="5" fill="none" stroke="#334155" stroke-width="2.2"/>`;
+        out += `<line x1="${x}" y1="46" x2="${x + 12}" y2="46" stroke="#334155" stroke-width="1.5"/>`;
+        out += `<line x1="${x}" y1="18" x2="${x + 15}" y2="18" stroke="#334155" stroke-width="1.5"/>`;
+        out += `<text x="${x + 23}" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${i < 3 ? '1 L' : '½ L'}</text>`;
+      }
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${out}</svg>`;
+    }
+
+    function svgFlourBags() {
+      return `<svg width="320" height="104" viewBox="0 0 320 104">
+        <rect x="14" y="18" width="110" height="72" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+        <text x="69" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Tepung Awal</text>
+        <text x="69" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">1,25 kg</text>
+        <text x="158" y="62" text-anchor="middle" font-size="28" font-weight="800" fill="#2563eb">+</text>
+        <rect x="192" y="18" width="110" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="247" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Beli Lagi</text>
+        <text x="247" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">3/5 kg</text>
+      </svg>`;
+    }
+
+    function svgGardenPlot() {
+      // Total width 320px: 35% = 112px (Cabai), 40% = 128px (Tomat), 25% = 80px (Bayam)
+      return `<svg width="340" height="96" viewBox="0 0 340 96">
+        <rect x="10" y="16" width="112" height="58" fill="#fca5a5" stroke="#334155" stroke-width="2"/>
+        <text x="66" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">Cabai</text>
+        <text x="66" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">35%</text>
+
+        <rect x="122" y="16" width="128" height="58" fill="#fdba74" stroke="#334155" stroke-width="2"/>
+        <text x="186" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Tomat</text>
+        <text x="186" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">0,4 bagian</text>
+
+        <rect x="250" y="16" width="80" height="58" fill="#86efac" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Bayam</text>
+        <text x="290" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">? bagian</text>
+      </svg>`;
+    }
+
+    function svgRibbonCompare() {
+      return `<svg width="350" height="110" viewBox="0 0 350 110">
+        <text x="10" y="24" font-size="12" font-weight="700" fill="#1e293b">Pita Dina (awal 2 5/8 m, dipotong 0,125 m):</text>
+        <rect x="10" y="32" width="250" height="20" rx="4" fill="#ec4899" stroke="#9d174d" stroke-width="1.6"/>
+        <rect x="260" y="32" width="12.5" height="20" rx="2" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="280" y="46" font-size="11" font-weight="700" fill="#be185d">✂ -0,125 m</text>
+
+        <text x="10" y="76" font-size="12" font-weight="700" fill="#1e293b">Pita Eka (2,6 m):</text>
+        <rect x="10" y="84" width="260" height="20" rx="4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.6"/>
+      </svg>`;
+    }
+
+    function imgWithFallback(src, alt, fallbackSvg) {
+      return `<img src="${src}" alt="${alt}" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(fallbackSvg)}')" />`;
+    }
+
+    // === 20 VERIFIED QUESTIONS DATA ===
+    const sections = [
+      {
+        id: 'A',
+        css: 'sec-a',
+        badge: 'badge-easy',
+        badgeText: 'Easy • Non-Cerita',
+        title: 'Bagian A — 10 Soal Easy (Tanpa Soal Cerita)',
+        desc: 'Level Pengetahuan & Pemahaman (L1). Ubahlah bentuk pecahan, desimal, persen, dan pecahan campuran berikut dengan tepat!',
+        questions: [
+          {
+            no: 1,
+            text: `Bentuk desimal dari pecahan ${f(3, 4)} adalah ...`,
+            visual: svgPie(4, 3, '#3b82f6'),
+            caption: 'Model lingkaran pecahan 3 bagian terarsir dari 4 bagian sama besar',
+            options: ['0,34', '0,43', '0,75', '7,5'],
+            correct: 2,
+            exp: `Ubah penyebut menjadi 100: ${f('3 × 25', '4 × 25')} = ${f(75, 100)} = <strong>0,75</strong>.`
+          },
+          {
+            no: 2,
+            text: `Bentuk persen dari pecahan ${f(2, 5)} adalah ...`,
+            visual: svgBar(5, 2, '#0284c7'),
+            caption: 'Model batang pecahan 2 bagian terarsir dari 5 bagian sama besar',
+            options: ['20%', '25%', '40%', '50%'],
+            correct: 2,
+            exp: `${f(2, 5)} × 100% = ${f('200%', 5)} = <strong>40%</strong>.`
+          },
+          {
+            no: 3,
+            text: `Bentuk pecahan campuran paling sederhana dari ${f(11, 4)} adalah ...`,
+            visual: svgMultiPies(4, 11, '#10b981'),
+            caption: 'Representasi 11 seperempat bagian (2 lingkaran utuh dan 3 bagian dari 4)',
+            options: [mf(2, 1, 4), mf(2, 3, 4), mf(3, 1, 4), mf(4, 1, 2)],
+            correct: 1,
+            exp: `11 ÷ 4 = 2 sisa 3, sehingga ${f(11, 4)} = <strong>${mf(2, 3, 4)}</strong>.`
+          },
+          {
+            no: 4,
+            text: `Bentuk pecahan biasa paling sederhana dari <strong>0,6</strong> adalah ...`,
+            visual: svgNumberLine(1, 10, 0.6, '0,6'),
+            caption: 'Letak bilangan desimal 0,6 pada garis bilangan 0 sampai 1',
+            options: [f(3, 5), f(6, 10), f(2, 5), f(3, 10)],
+            correct: 0,
+            exp: `0,6 = ${f(6, 10)}. Bagi pembilang dan penyebut dengan 2: ${f('6 ÷ 2', '10 ÷ 2')} = <strong>${f(3, 5)}</strong>.`
+          },
+          {
+            no: 5,
+            text: `Bentuk persen dari bilangan desimal <strong>0,35</strong> adalah ...`,
+            visual: svgGrid100(35, '#2563eb'),
+            caption: 'Grid 100 kotak dengan 35 kotak diarsir (0,35)',
+            options: ['3,5%', '35%', '350%', '0,35%'],
+            correct: 1,
+            exp: `0,35 × 100% = <strong>35%</strong> (geser koma 2 langkah ke kanan).`
+          },
+          {
+            no: 6,
+            text: `Bentuk pecahan biasa paling sederhana dari <strong>25%</strong> adalah ...`,
+            visual: svgGrid100(25, '#8b5cf6', true),
+            caption: 'Grid 100 kotak dengan 25 kotak diarsir (seperempat bagian)',
+            options: [f(1, 5), f(2, 5), f(1, 4), f(25, 10)],
+            correct: 2,
+            exp: `25% = ${f(25, 100)}. Sederhanakan dengan membagi 25: ${f('25 ÷ 25', '100 ÷ 25')} = <strong>${f(1, 4)}</strong>.`
+          },
+          {
+            no: 7,
+            text: `Bentuk desimal dari <strong>8%</strong> adalah ...`,
+            visual: svgGrid100(8, '#f59e0b'),
+            caption: 'Grid 100 kotak dengan 8 kotak diarsir (8%)',
+            options: ['0,8', '0,08', '0,008', '8,0'],
+            correct: 1,
+            exp: `8% = ${f(8, 100)} = <strong>0,08</strong> (ingat: per seratus memiliki 2 angka di belakang koma).`
+          },
+          {
+            no: 8,
+            text: `Bentuk pecahan biasa dari ${mf(3, 2, 5)} adalah ...`,
+            visual: svgMultiBars(5, 17, '#6366f1'),
+            caption: 'Model 3 batang utuh (15 bagian) ditambah 2/5 bagian',
+            options: [f(10, 5), f(15, 5), f(17, 5), f(32, 5)],
+            correct: 2,
+            exp: `${mf(3, 2, 5)} = ${f('(3 × 5) + 2', 5)} = ${f('15 + 2', 5)} = <strong>${f(17, 5)}</strong>.`
+          },
+          {
+            no: 9,
+            text: `Bentuk desimal dari ${mf(1, 1, 2)} adalah ...`,
+            visual: svgNumberLine(2, 2, 1.5, '1 ½'),
+            caption: 'Titik 1 ½ berada tepat di tengah antara angka 1 dan 2',
+            options: ['1,2', '1,5', '1,12', '1,25'],
+            correct: 1,
+            exp: `${mf(1, 1, 2)} = 1 + ${f(1, 2)} = 1 + 0,5 = <strong>1,5</strong>.`
+          },
+          {
+            no: 10,
+            text: `Bentuk pecahan campuran paling sederhana dari <strong>2,25</strong> adalah ...`,
+            visual: svgSquares225(),
+            caption: 'Model 2 persegi utuh ditambah seperempat persegi',
+            options: [mf(2, 1, 5), mf(2, 2, 5), mf(2, 1, 4), mf(2, 3, 4)],
+            correct: 2,
+            exp: `2,25 = 2 + ${f(25, 100)} = 2 + ${f(1, 4)} = <strong>${mf(2, 1, 4)}</strong>.`
+          }
+        ]
+      },
+      {
+        id: 'B',
+        css: 'sec-b',
+        badge: 'badge-story',
+        badgeText: 'Soal Cerita • Easy',
+        title: 'Bagian B — 5 Soal Cerita Easy',
+        desc: 'Level Penerapan Dasar (L2). Bacalah konteks sehari-hari dengan teliti dan ubah ke bentuk bilangan yang diminta!',
+        questions: [
+          {
+            no: 11,
+            text: `Siti memotong sebuah piza menjadi 8 bagian sama besar. Ia memakan 6 bagian piza tersebut bersama adiknya. Jika bagian piza yang dimakan dinyatakan dalam bentuk <strong>persen</strong>, nilainya adalah ...`,
+            visual: svgPizza6of8(),
+            caption: '6 potong piza dimakan dari total 8 potong sama besar',
+            options: ['60%', '68%', '75%', '80%'],
+            correct: 2,
+            exp: `Bagian yang dimakan = ${f(6, 8)} = ${f(3, 4)}. Dalam persen: ${f(3, 4)} × 100% = <strong>75%</strong>.`
+          },
+          {
+            no: 12,
+            text: `Ibu membeli gula pasir seberat ${mf(2, 3, 5)} kg di warung. Saat ditimbang menggunakan timbangan digital, berat gula pasir yang tertera pada layar timbangan tersebut adalah ...`,
+            visual: imgWithFallback('images/timbangan-gula.jpg', 'Ilustrasi timbangan digital gula pasir', svgBar(5, 3, '#0284c7')),
+            caption: 'Ilustrasi gula pasir yang ditimbang pada timbangan digital',
+            options: ['2,3 kg', '2,35 kg', '2,6 kg', '2,75 kg'],
+            correct: 2,
+            exp: `${mf(2, 3, 5)} = 2 + ${f('3 × 2', '5 × 2')} = 2 + ${f(6, 10)} = <strong>2,6 kg</strong>.`
+          },
+          {
+            no: 13,
+            text: `Baterai tablet milik Budi terisi <strong>80%</strong> sebelum digunakan untuk belajar daring. Jika kapasitas baterai yang terisi dinyatakan dalam bentuk <strong>pecahan biasa paling sederhana</strong>, nilainya adalah ...`,
+            visual: svgBattery80(),
+            caption: 'Indikator daya baterai tablet Budi terisi 80%',
+            options: [f(2, 5), f(3, 4), f(4, 5), f(8, 10)],
+            correct: 2,
+            exp: `80% = ${f(80, 100)}. Sederhanakan dengan membagi 20: ${f('80 ÷ 20', '100 ÷ 20')} = <strong>${f(4, 5)}</strong>.`
+          },
+          {
+            no: 14,
+            text: `Panen mangga Pak Ahmad tahun ini mencapai <strong>150%</strong> dari target biasanya. Bentuk <strong>pecahan campuran paling sederhana</strong> dari 150% adalah ...`,
+            visual: imgWithFallback('images/panen-mangga.jpg', 'Ilustrasi keranjang panen mangga', svgMultiPies(2, 3, '#f59e0b')),
+            caption: 'Ilustrasi hasil panen mangga Pak Ahmad yang melampaui target',
+            options: [mf(1, 1, 5), mf(1, 1, 2), mf(1, 1, 4), mf(1, 3, 4)],
+            correct: 1,
+            exp: `150% = ${f(150, 100)} = ${mf(1, 50, 100)} = <strong>${mf(1, 1, 2)}</strong>.`
+          },
+          {
+            no: 15,
+            text: `Untuk membuat puding, Rani menuangkan air sebanyak ${f(7, 2)} liter ke dalam panci. Bentuk <strong>pecahan campuran</strong> dari banyak air yang dituangkan Rani adalah ...`,
+            visual: svgMeasuringJugs7of2(),
+            caption: 'Ilustrasi gelas ukur air sebanyak 7/2 liter',
+            options: [`${mf(2, 1, 2)} liter`, `${mf(3, 1, 2)} liter`, `${mf(3, 2, 7)} liter`, `${mf(7, 1, 2)} liter`],
+            correct: 1,
+            exp: `7 ÷ 2 = 3 sisa 1, sehingga ${f(7, 2)} liter = <strong>${mf(3, 1, 2)} liter</strong>.`
+          }
+        ]
+      },
+      {
+        id: 'C',
+        css: 'sec-c',
+        badge: 'badge-med',
+        badgeText: 'Soal Cerita • Medium',
+        title: 'Bagian C — 5 Soal Cerita Medium',
+        desc: 'Level Penerapan & Penalaran TKA (L2–L3). Selesaikan masalah multi-langkah berikut dengan cermat!',
+        questions: [
+          {
+            no: 16,
+            text: `Dalam latihan lari dengan target jarak 1 km, empat siswa mencatat hasil capaiannya dibandingkan target seperti pada tabel di bawah ini. Urutan nama siswa dari yang menempuh jarak <strong>terjauh ke terdekat</strong> adalah ...`,
+            visual: `
+              ${imgWithFallback('images/lomba-lari.jpg', 'Ilustrasi siswa berlari di lintasan', '')}
+              <table class="mini-table">
+                <thead><tr><th>Nama Siswa</th><th>Capaian Terhadap Target (1 km)</th></tr></thead>
+                <tbody>
+                  <tr><td>Andi</td><td>${mf(1, 3, 4)} dari target</td></tr>
+                  <tr><td>Bela</td><td>1,65 dari target</td></tr>
+                  <tr><td>Citra</td><td>${f(9, 5)} dari target</td></tr>
+                  <tr><td>Doni</td><td>170% dari target</td></tr>
+                </tbody>
+              </table>`,
+            caption: 'Data hasil latihan lari empat siswa kelas 6',
+            singleCol: true,
+            options: [
+              'Citra, Andi, Doni, Bela',
+              'Andi, Citra, Doni, Bela',
+              'Citra, Doni, Andi, Bela',
+              'Bela, Doni, Andi, Citra'
+            ],
+            correct: 0,
+            exp: `Ubah semua ke desimal: Andi = ${mf(1, 3, 4)} = 1,75; Bela = 1,65; Citra = ${f(9, 5)} = 1,80; Doni = 170% = 1,70. Urutan terjauh ke terdekat: 1,80 > 1,75 > 1,70 > 1,65 → <strong>Citra, Andi, Doni, Bela</strong>.`
+          },
+          {
+            no: 17,
+            text: `Sebuah toko roti membuat <strong>40 buah</strong> roti cokelat pada pagi hari. Hingga siang hari, sebanyak <strong>34 buah</strong> roti telah terjual, sedangkan sisanya belum terjual. Persentase roti yang <strong>belum terjual</strong> adalah ...`,
+            visual: imgWithFallback('images/toko-roti.jpg', 'Ilustrasi rak roti cokelat di toko roti', ''),
+            caption: 'Ilustrasi rak roti cokelat di toko roti',
+            options: ['6%', '12%', '15%', '85%'],
+            correct: 2,
+            exp: `Roti belum terjual = 40 − 34 = 6 buah. Persentase belum terjual = ${f(6, 40)} × 100% = ${f(3, 20)} × 100% = <strong>15%</strong>.`
+          },
+          {
+            no: 18,
+            text: `Ibu memiliki <strong>1,25 kg</strong> tepung terigu. Untuk membuat kue bolu, Ibu membeli lagi ${f(3, 5)} kg tepung terigu di warung. Total berat tepung terigu milik Ibu sekarang jika dinyatakan dalam bentuk <strong>pecahan campuran paling sederhana</strong> adalah ...`,
+            visual: svgFlourBags(),
+            caption: 'Persediaan tepung awal Ibu ditambah tepung yang baru dibeli',
+            options: [`${mf(1, 4, 9)} kg`, `${mf(1, 17, 20)} kg`, `${mf(1, 7, 10)} kg`, `${mf(1, 3, 4)} kg`],
+            correct: 1,
+            exp: `Ubah ${f(3, 5)} = 0,6. Total tepung = 1,25 + 0,6 = 1,85 kg. Ubah ke pecahan campuran: ${mf(1, 85, 100)} = <strong>${mf(1, 17, 20)} kg</strong>.`
+          },
+          {
+            no: 19,
+            text: `Pak Budi memiliki sebidang kebun. Sebanyak <strong>35%</strong> dari luas kebun ditanami cabai, <strong>0,4 bagian</strong> ditanami tomat, dan sisanya ditanami bayam. Bagian kebun yang ditanami <strong>bayam</strong> jika dinyatakan dalam bentuk <strong>pecahan biasa paling sederhana</strong> adalah ...`,
+            visual: svgGardenPlot(),
+            caption: 'Denah pembagian luas kebun Pak Budi',
+            options: [f(1, 5), f(1, 4), f(3, 10), f(3, 4)],
+            correct: 1,
+            exp: `Cabai = 35%, Tomat = 0,4 = 40%. Sisa untuk bayam = 100% − (35% + 40%) = 25%. Dalam pecahan sederhana: ${f(25, 100)} = <strong>${f(1, 4)}</strong>.`
+          },
+          {
+            no: 20,
+            text: `Dina memiliki pita sepanjang ${mf(2, 5, 8)} meter, sedangkan Eka memiliki pita sepanjang <strong>2,6 meter</strong>. Jika Dina memotong <strong>0,125 meter</strong> pitanya untuk menghias kado, perbandingan panjang pita Dina sekarang dan pita Eka yang benar adalah ...`,
+            visual: svgRibbonCompare(),
+            caption: 'Ilustrasi perbandingan panjang pita Dina setelah dipotong dan pita Eka',
+            singleCol: true,
+            options: [
+              'Pita Dina lebih panjang 0,025 meter dari pita Eka',
+              'Pita Dina lebih pendek 0,1 meter dari pita Eka',
+              'Pita Dina dan pita Eka sama panjang',
+              'Pita Dina lebih pendek 0,125 meter dari pita Eka'
+            ],
+            correct: 1,
+            exp: `Pita Dina awal = ${mf(2, 5, 8)} = 2 + 0,625 = 2,625 m. Setelah dipotong 0,125 m, sisa pita Dina = 2,625 − 0,125 = 2,5 m. Dibanding pita Eka (2,6 m), selisihnya 2,6 − 2,5 = 0,1 m. Jadi <strong>pita Dina lebih pendek 0,1 meter dari pita Eka</strong>.`
+          }
+        ]
+      }
+    ];
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const quizContainer = document.getElementById('quizContainer');
+
+    function renderQuiz() {
+      let html = '';
+      sections.forEach(sec => {
+        html += `
+          <div class="section-banner ${sec.css}">
+            <h2>${sec.title}</h2>
+            <p>${sec.desc}</p>
+          </div>
+        `;
+        sec.questions.forEach(q => {
+          const optsHtml = q.options.map((opt, idx) => `
+            <label class="opt-label" id="lbl-q${q.no}-${idx}">
+              <input type="radio" name="q${q.no}" value="${idx}" />
+              <span class="opt-key">${letters[idx]}.</span>
+              <span>${opt}</span>
+            </label>
+          `).join('');
+
+          html += `
+            <article class="q-card" id="card-q${q.no}">
+              <div class="q-header">
+                <div class="q-num">Soal Nomor ${q.no}</div>
+                <span class="q-badge ${sec.badge}">${sec.badgeText}</span>
+              </div>
+              <div class="q-text">${q.text}</div>
+              <div class="visual-box">
+                ${q.visual}
+                ${q.caption ? `<div class="visual-caption">${q.caption}</div>` : ''}
+              </div>
+              <div class="options-grid ${q.singleCol ? 'single-col' : ''}">
+                ${optsHtml}
+              </div>
+              <div class="explanation" id="exp-q${q.no}"></div>
+            </article>
+          `;
+        });
+      });
+      quizContainer.innerHTML = html;
+
+      // Attach selection highlight + progress listener
+      document.querySelectorAll('#quizForm input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          const name = e.target.name;
+          document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+            r.closest('.opt-label').classList.toggle('selected', r.checked);
+          });
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      for (let i = 1; i <= 20; i++) {
+        if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+      }
+      document.getElementById('progressText').textContent = `${answered} / 20`;
+      document.getElementById('progressFill').style.width = `${(answered / 20) * 100}%`;
+    }
+
+    // Timer
+    let seconds = 0;
+    let timerRunning = true;
+    const timerInterval = setInterval(() => {
+      if (!timerRunning) return;
+      seconds++;
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+
+    // Submit & Grade
+    document.getElementById('quizForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Check unanswered
+      const unanswered = [];
+      for (let i = 1; i <= 20; i++) {
+        if (!document.querySelector(`input[name="q${i}"]:checked`)) unanswered.push(i);
+      }
+      if (unanswered.length > 0) {
+        const proceed = confirm(`Masih ada ${unanswered.length} soal belum dijawab (No. ${unanswered.join(', ')}).\nTetap periksa jawaban sekarang?`);
+        if (!proceed) {
+          document.getElementById(`card-q${unanswered[0]}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+
+      timerRunning = false;
+      let totalCorrect = 0;
+      const secCorrect = { A: 0, B: 0, C: 0 };
+
+      sections.forEach(sec => {
+        sec.questions.forEach(q => {
+          const chosen = document.querySelector(`input[name="q${q.no}"]:checked`);
+          const card = document.getElementById(`card-q${q.no}`);
+          const expBox = document.getElementById(`exp-q${q.no}`);
+
+          // Reset option states
+          for (let i = 0; i < q.options.length; i++) {
+            const lbl = document.getElementById(`lbl-q${q.no}-${i}`);
+            lbl.classList.remove('is-correct', 'is-wrong');
+          }
+
+          const correctLbl = document.getElementById(`lbl-q${q.no}-${q.correct}`);
+          correctLbl.classList.add('is-correct');
+
+          const isRight = chosen && Number(chosen.value) === q.correct;
+          card.classList.remove('correct', 'wrong');
+          expBox.classList.remove('ok', 'err');
+
+          if (isRight) {
+            totalCorrect++;
+            secCorrect[sec.id]++;
+            card.classList.add('correct');
+            expBox.classList.add('show', 'ok');
+            expBox.innerHTML = `<strong>✅ Benar! (+5 poin)</strong><br/>Pembahasan: ${q.exp}`;
+          } else {
+            if (chosen) {
+              document.getElementById(`lbl-q${q.no}-${chosen.value}`).classList.add('is-wrong');
+            }
+            card.classList.add('wrong');
+            expBox.classList.add('show', 'err');
+            expBox.innerHTML = `<strong>❌ ${chosen ? 'Kurang tepat' : 'Belum dijawab'} (Kunci: ${letters[q.correct]})</strong><br/>Pembahasan: ${q.exp}`;
+          }
+        });
+      });
+
+      const finalScore = totalCorrect * 5;
+      const name = document.getElementById('studentName').value.trim() || 'Peserta Tryout';
+      const cls = document.getElementById('studentClass').value.trim();
+      const absen = document.getElementById('studentAbsen').value.trim();
+      document.getElementById('resultStudent').textContent =
+        `${name}${cls ? ' • Kelas ' + cls : ''}${absen ? ' • Absen ' + absen : ''}`;
+      document.getElementById('scoreBig').textContent = `${finalScore} / 100`;
+
+      let pred = 'Terus berlatih, kamu pasti bisa lebih baik! 💪';
+      if (finalScore >= 90) pred = 'Luar Biasa! Siap menghadapi TKA Matematika SD! 🌟';
+      else if (finalScore >= 75) pred = 'Bagus Sekali! Tingkatkan ketelitian pada soal cerita medium. 👍';
+      else if (finalScore >= 60) pred = 'Cukup Baik! Pelajari kembali pembahasan soal yang masih keliru. 📘';
+
+      document.getElementById('resultPredicate').textContent = pred;
+      document.getElementById('scoreA').textContent = `${secCorrect.A} / 10`;
+      document.getElementById('scoreB').textContent = `${secCorrect.B} / 5`;
+      document.getElementById('scoreC').textContent = `${secCorrect.C} / 5`;
+      document.getElementById('timeSpent').textContent = document.getElementById('timerDisplay').textContent.replace('⏱ ', '');
+
+      const rb = document.getElementById('resultBox');
+      rb.classList.add('show');
+      rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Reset
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('quizForm').reset();
+      document.querySelectorAll('.opt-label').forEach(l => l.classList.remove('selected', 'is-correct', 'is-wrong'));
+      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.explanation').forEach(e => { e.classList.remove('show', 'ok', 'err'); e.innerHTML = ''; });
+      document.getElementById('resultBox').classList.remove('show');
+      seconds = 0;
+      timerRunning = true;
+      document.getElementById('timerDisplay').textContent = '⏱ 00:00';
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
